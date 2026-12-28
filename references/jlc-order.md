@@ -12,7 +12,7 @@ Ask Flux explicitly (≈4 ACU): Gerbers with JLC layer naming, PTH + NPTH Excell
 4. Note every "Standard Only" part (`parts.py` shows it in the JLC page; modules, WAGOs, WS2812B, polymer caps were on the reference project) — they require the Standard PCBA tier; on Economic they come back unpopulated.
 
 ## On jlcpcb.com
-- PCB options: layers, dimensions (from Flux's export report), surface finish (ENIG 1 µ"), via covering (Plugged on 4-layer), impedance control only if the layout was done for it.
+- PCB options: layers, dimensions (from Flux's export report), surface finish (ENIG 1 µ"), via covering (Plugged on 4-layer), impedance control only if the layout was done for it, and then select the same stackup name used in `scripts/impedance.py`.
 - After BOM upload, audit **in the web UI, not the downloadable XLS** (the XLS is a snapshot and doesn't reflect later edits). Use screenshots from the user if needed, and refer to rows by designator. Say explicitly which rows you could and couldn't see.
 - Rows with qty 0 = Standard-Only on Economic tier, or unselected. "N parts confirmed" doesn't mean all populated. For a 0-qty row the user must search the exact part number and select it.
 - **Placement preview: check every polarized and edge-oriented part** (connectors, diodes, LEDs, ICs, modules) before paying. Fix rotation with JLC's rotate tool or the CPL, not with a support note (WAGOs showed rotated 90° and were left to JLC support). When unsure, choose "Confirm Parts Placement: Yes".

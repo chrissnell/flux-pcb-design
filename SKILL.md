@@ -1,6 +1,6 @@
 ---
 name: flux-pcb-design
-description: End-to-end methodology for designing a PCB with Flux.ai (via the Flux MCP) and ordering it assembled from JLCPCB, while doing as much research, part selection, datasheet verification and planning as possible in Claude to conserve Flux ACU credits. Use this skill whenever the user wants to design a circuit board, start a new hardware/PCB project, pick components for a board, write or dispatch a Flux prompt, drive Flux schematic capture or layout, audit pinouts against datasheets, check LCSC/JLCPCB stock or prices, prepare a JLC BOM/CPL, or order PCBA — even if they don't say "Flux" or "skill". Also use it for looking up LCSC part numbers, Basic vs Extended status, or datasheet pin tables.
+description: End-to-end methodology for designing a PCB with Flux.ai (via the Flux MCP) and ordering it assembled from JLCPCB, while doing as much research, part selection, datasheet verification and planning as possible in Claude to conserve Flux ACU credits. Use this skill whenever the user wants to design a circuit board, start a new hardware/PCB project, pick components for a board, write or dispatch a Flux prompt, drive Flux schematic capture or layout, audit pinouts against datasheets, check LCSC/JLCPCB stock or prices, prepare a JLC BOM/CPL, order PCBA, or work out controlled-impedance trace widths (50 Ω, 90 Ω USB, 100 Ω differential, coplanar) on a JLC stackup — even if they don't say "Flux" or "skill". Also use it for looking up LCSC part numbers, Basic vs Extended status, or datasheet pin tables.
 ---
 
 # Flux.ai + JLCPCB PCB design
@@ -73,7 +73,8 @@ Templates: `assets/handoff-design-phase.md`, `assets/handoff-flux-dispatch.md`, 
 | Audit a BOM (stock vs qty × boards, value and package match, Extended count) | `python3 scripts/parts.py bom-check subsystems/*/bom.md --boards 5` |
 | Datasheet text for pin tables | `python3 scripts/parts.py datasheet C2913202 --dir datasheets --grep "Pin"` |
 | Flux message length / attachment body | `python3 scripts/flux_msg.py check msg.txt` · `python3 scripts/flux_msg.py body subsystems/x/flux-prompt.md` |
+| Controlled-impedance trace width or impedance on a JLC stackup | `python3 scripts/impedance.py width 90 --stackup JLC04161H-7628 --spacing 6` · `z <width>` for the reverse · `stackups --layers 4 --thickness 1.6` to list builds |
 | Datasheet not on LCSC | Manufacturer URL via WebFetch; if the summary says "unreadable", run `pdftotext -layout` on the raw PDF the harness saved under tool-results |
 | Is a part in Flux's library? | `https://www.flux.ai/search?type=components&q=<MPN>` — JS-rendered, needs a browser tool (Playwright) |
 
-Script paths are relative to this skill's directory. `parts.py` needs only Python 3 stdlib (plus `pdftotext` from poppler for datasheet text). JLC's search is the authority for what JLC can place; `NOT-IN-JLC-ASSEMBLY` means the part exists at LCSC but can't be assembled by JLC.
+Script paths are relative to this skill's directory. `parts.py` needs only Python 3 stdlib (plus `pdftotext` from poppler for datasheet text). `impedance.py` is stdlib-only and fully offline; its JLC stackup table is a dated snapshot, so confirm the stackup is still offered when ordering. JLC's search is the authority for what JLC can place; `NOT-IN-JLC-ASSEMBLY` means the part exists at LCSC but can't be assembled by JLC.

@@ -27,7 +27,7 @@ Each of these was decided mid-dispatch on the reference project at real ACU cost
 **Electrical layout rules**
 - Stackup and plane policy (e.g. 4-layer: L2 solid GND, no signals; are power cuts on L2 acceptable?).
 - **Kelvin sensing** for current shunts ("separate thin sense traces from each shunt pad straight to the sense amp, not shared with the load current path"): length-match tolerance; no test point branching off a sense pad.
-- USB 2.0 FS: single-ended routing with short matched lengths is fine — say so, or order impedance control explicitly. Don't require 90 Ω coupled routing without impedance control.
+- USB 2.0 FS: single-ended routing with short matched lengths is fine — say so, or order impedance control explicitly. Don't require 90 Ω coupled routing without impedance control. When a net does need it, get the width from `scripts/impedance.py` for the exact JLC stackup, layer and reference plane, and give Flux the width, spacing, gap and stackup name as numbers. Defaults follow JLC's calculator (Er 4.3, solder mask on).
 - Exposed thermal pads: via-in-pad yes/no and **unfilled** (cheap, fine for low average power) vs filled-and-capped (expensive); number of vias expected.
 - Sensor-specific: e.g. SHT4x — no copper flood under the sensor, die pad unsoldered, thermal slot.
 - Ground stitching expectations.

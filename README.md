@@ -48,10 +48,14 @@ python3 scripts/parts.py lookup C2913202                      # stock, price, Ba
 python3 scripts/parts.py search "100nF 0603 X7R" --basic      # find candidates
 python3 scripts/parts.py bom-check bom.md --boards 5          # check a BOM's stock, values and packages
 python3 scripts/parts.py datasheet C2913202 --grep "Pin"      # download a datasheet and search its text
+python3 scripts/impedance.py width 90 --stackup JLC04161H-7628 --spacing 6  # trace width for 90 ohm differential
+python3 scripts/impedance.py stackups --layers 4 --thickness 1.6            # list JLC stackups
 python3 scripts/flux_msg.py check msg.txt                     # check a message against Flux's length limit
 ```
 
 `parts.py` uses the web endpoints behind the JLCPCB and LCSC sites. They are not documented public APIs and may change without notice.
+
+`impedance.py` works offline: a 2D field solver plus a snapshot of JLC's rigid-board stackups in `data/`. Its results are checked against JLC's calculator in `tests/` (`python3 -m unittest discover tests`).
 
 ## Contents
 
@@ -60,7 +64,9 @@ python3 scripts/flux_msg.py check msg.txt                     # check a message 
 | `SKILL.md` | Ground rules and project lifecycle |
 | `references/` | Detailed instructions for each stage, plus part-specific gotchas |
 | `assets/` | Handoff and validation templates |
-| `scripts/` | Part lookup and Flux message helpers |
+| `scripts/` | Part lookup, impedance calculator and Flux message helpers |
+| `data/` | JLC stackup snapshot used by `impedance.py` |
+| `tests/` | Impedance calculator tests |
 
 ## Disclaimer
 
