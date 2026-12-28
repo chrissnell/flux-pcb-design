@@ -10,7 +10,12 @@ Layout is where the money goes: the reference project spent ~194 ACU on layout a
 4. **Every BOM line has a real LCSC code** in the schematic part properties, so Flux's exported BOM has no blanks to fill by hand.
 5. **Test points and fiducials already exist as schematic parts.** Flux cannot attach a net to a bare pad (three approaches rejected, ~30–50 ACU on the reference project). Don't write "no new schematic symbols" into the brief unless the user really means schematic symbols — the user's actual concern was silkscreen.
 6. **Placeholder debt** from earlier phases is cleared.
-7. ACU balance ≥ the estimate (below) plus margin.
+7. **Footprint review: decide paste per side for every through-hole pad.** List each one with who solders it (JLC or the user) and paste top / paste bottom, and put the list in the brief. This includes connector shell tabs and unplated locating pegs.
+   - Hand-soldered, empty and mounting holes: no paste on either side. This is the default.
+   - Tabs on a part JLC reflows: paste on the part's own side only, and only if paste-in-hole is intended. Never on the opposite side.
+   - Unplated pegs, test pads, fiducials and solder jumpers: no paste.
+   - In KiCad, look for `(layers "*.Cu" "*.Paste" "*.Mask")` on through-hole pads; `*.Paste` puts paste on both sides. DRC does not flag it.
+8. ACU balance ≥ the estimate (below) plus margin.
 
 ## The brief must pre-answer
 

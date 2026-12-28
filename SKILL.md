@@ -19,6 +19,8 @@ This methodology comes from a real project, called "the reference project" throu
 6. **Never claim "verified" for something you didn't check.** Say which rows/pins you checked against what source, and list what you couldn't see. Repeated false "✅ all verified" claims during ordering cost time and trust.
 7. **Don't overrule Flux on pins or geometry without the datasheet.** Flux's pin and orientation flags were right every time on the reference project; Claude's override attempts were wrong.
 8. **The user decides spending and preferences; Claude decides engineering details.** Stop before any credit-spending Flux call with a cost estimate. Stop for anything user-facing (connectors they touch, things they buy, assembly labor, cost tier). For IC-level engineering, give one recommendation.
+9. **A matching export and a clean DRC do not show that manufacturing files are right. Audit the files themselves.** A board was ordered with solder paste over its hand-solder holes and on the back of a USB-C connector's shell tabs. DRC passed (it doesn't judge whether paste belongs on a pad) and a fresh export matched (both had the same mistake). Run `scripts/fab_audit.py` on the exact files to be uploaded, before upload and again after any change to the board.
+10. **No "ready to order", "files are correct" or "nothing needs changing" while any row of the release table is unchecked.** The release gate is in `references/jlc-order.md`. Before proposing any change to the files, ask whether the order has already been placed: once it is in production the advice is to contact JLC to hold assembly, not to re-upload.
 
 ## Communicating with the user
 
@@ -36,7 +38,7 @@ Recommendation first, then the reason, in plain English. Define jargon in one li
 | 5. Schematic capture | One Flux thread per subsystem, all in one project; verify deltas; write back as-built designators | ~2–12 ACU each | `references/flux-mcp.md` |
 | 6. Pre-layout gate | Part-level audit of the live schematic, stock re-check, every layout question pre-answered | 0 | `references/layout.md` |
 | 7. Layout | Separate dispatches: placement → routing → silk/brand → export | the bulk (~60–75%) | `references/layout.md` |
-| 8. Order | Download fab files immediately, `bom-check`, JLC BOM/CPL/placement preview, tier, customs | ~3 ACU export | `references/jlc-order.md` |
+| 8. Order | Download fab files immediately, `bom-check`, **gate: `fab_audit.py` with zero FAILs, every WARN decided, release table complete**, then JLC BOM/CPL/placement preview, tier, customs | ~3 ACU export | `references/jlc-order.md` |
 | 9. Close-out | Write final codes/outcome back to repo; update lessons | 0 | — |
 
 Component-specific knowledge (WAGO 2060, ESP32-S3-WROOM antenna, WS2812B-V6, SHT40, USB-C CC, etc.) is in `references/part-gotchas.md` — read it during stage 2 when any of those parts are candidates.
@@ -74,7 +76,8 @@ Templates: `assets/handoff-design-phase.md`, `assets/handoff-flux-dispatch.md`, 
 | Datasheet text for pin tables | `python3 scripts/parts.py datasheet C2913202 --dir datasheets --grep "Pin"` |
 | Flux message length / attachment body | `python3 scripts/flux_msg.py check msg.txt` · `python3 scripts/flux_msg.py body subsystems/x/flux-prompt.md` |
 | Controlled-impedance trace width or impedance on a JLC stackup | `python3 scripts/impedance.py width 90 --stackup JLC04161H-7628 --spacing 6` · `z <width>` for the reverse · `stackups --layers 4 --thickness 1.6` to list builds |
+| Audit the gerbers, drills, BOM and CPL before upload (paste, mask, holes, alignment, who solders what) | `python3 scripts/fab_audit.py fab/gerbers.zip --bom fab/BOM.csv --cpl fab/CPL.csv --hand J1,J2 [--board x.kicad_pcb] --decisions fab/decisions.json --render scratch/fab` |
 | Datasheet not on LCSC | Manufacturer URL via WebFetch; if the summary says "unreadable", run `pdftotext -layout` on the raw PDF the harness saved under tool-results |
 | Is a part in Flux's library? | `https://www.flux.ai/search?type=components&q=<MPN>` — JS-rendered, needs a browser tool (Playwright) |
 
-Script paths are relative to this skill's directory. `parts.py` needs only Python 3 stdlib (plus `pdftotext` from poppler for datasheet text). `impedance.py` is stdlib-only and fully offline; its JLC stackup table is a dated snapshot, so confirm the stackup is still offered when ordering. JLC's search is the authority for what JLC can place; `NOT-IN-JLC-ASSEMBLY` means the part exists at LCSC but can't be assembled by JLC.
+Script paths are relative to this skill's directory. `parts.py` needs only Python 3 stdlib (plus `pdftotext` from poppler for datasheet text). `impedance.py` is stdlib-only and fully offline; its JLC stackup table is a dated snapshot, so confirm the stackup is still offered when ordering. `fab_audit.py` is also stdlib-only and offline. JLC's search is the authority for what JLC can place; `NOT-IN-JLC-ASSEMBLY` means the part exists at LCSC but can't be assembled by JLC.

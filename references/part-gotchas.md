@@ -28,7 +28,7 @@ Verified on the reference project. Codes here are **starting points for a lookup
 
 ## USB-C (sink)
 - CC1/CC2 pull-downs **5.1 kΩ** (Rd). Flux library parts defaulted to 10 kΩ — check the LCSC property value, not just the schematic label.
-- A6/B6 = D+, A7/B7 = D− (tie pairs; don't cross). HRO TYPE-C-31-M-12 (C165948): shell tabs are THT — confirm with the user whether they hand-solder them.
+- A6/B6 = D+, A7/B7 = D− (tie pairs; don't cross). HRO TYPE-C-31-M-12 (C165948): shell tabs are THT — confirm with the user whether they hand-solder them. The tabs get paste on the connector's side only, **never the opposite side**; if the user hand-solders them, no paste at all. The two unplated locating pegs get none. A board was ordered with paste on both sides of the tabs because the footprint had `*.Paste`; check the footprint you were given.
 
 ## Small-signal parts with confusing pinouts (double-check)
 - SN74LVC1G17 DBV (SOT-23-5): **1 = NC, 2 = A, 3 = GND, 4 = Y, 5 = VCC**.
